@@ -1,97 +1,109 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>112c</title>
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Toby Fox · Fullstack Developer</title>
+    <meta name="description" content="Toby Fox, fullstack developer. Maker of RoadTrack, the automatic drive and mileage tracker for iPhone.">
+    <meta name="theme-color" content="#0b0d10">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <div class="navbar">
-        <div class="navcontainer">
-            <h2>Toby Fox</h2>
+    <nav class="controls">
+        <div class="control"><a href="/">Toby Fox</a></div>
+        <div class="control">
+            <a class="muted hide-small" href="/#about">About</a>
+            <a class="muted" href="/#projects">Projects</a>
+            <a class="muted" href="/roadtrack/">RoadTrack</a>
         </div>
-        <div class="navbar-links">
-            <a href="contact.html">Contact</a>  
-        </div>
+    </nav>
+
+    <div class="map">
+        <div id="map" data-route="/images/route.json"></div>
     </div>
-    <div class="container">
-        <div class="content">
-            <div style="white-space: nowrap;">
-                <div class="profilepic"></div>
-                <h1>Hi I'm <span class="typewriter-container"><span class="playwrite paralax-text">Toby! </span></span></h1> 
-                <h4>Full Time College Student</h2>
-                <div class="socials">
-                    <a href="https://github.com/112cxyz" target="_blank">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/tobyjamesfox/" target="_blank">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                    <a href="https://twitter.com/tobythegreatish" target="_blank">
-                        <i class="fab fa-twitter"></i>
-                    </a>
-                </div>
-            </div>  
-        </div>
-        <div class="content2">
-            <div class="section-container">
-                <h2>About Me</h2>
-                <div class="aboutme">
-                    <p>Hi! I'm Toby, a full time college student studying Digital Production Design & Development. I'm passionate about web development and I'm always looking for new projects to work on.</p>
-                    <br>
-                    <p> I'm currently learning React and I'm excited to see where it takes me. I'm also a huge fan of video games and I love to play them in my free time. I'm always looking for new people to connect with so feel free to reach out to me!</p>
-                </div>
-                <h2>My Projects</h2>
-                <div class="projects">
-                    <a href="https://github.com/112cxyz/Deskify" target="_blank">
-                        <div class="project">
-                            <div class="project-image">
-                                <img src="images/project1.png" alt="Project 1 Deskify: A Colourful Way To Show Music">
-                            </div>
-                            <div class="project-text">
-                                <h3>Deskify</h3>
-                                <p>A colourful way to show music!</p>
-                            </div>
-                        </div>
-                    </a>
-                    <a href="https://github.com/112cxyz" target="_blank">
-                        <div class="project">
-                            <div class="project-image">
-                                <i class="fab fa-github"></i>
-                            </div>
-                            <div class="project-text">
-                                <h3>...</h3>
-                                <p>Check out my github for more!</p>
-                            </div>
-                        </div>
-                    </a>
-                </div>  
+
+    <main class="sheet">
+        <div class="handle" aria-hidden="true"></div>
+
+        <div class="profile">
+            <div class="avatar" role="img" aria-label="Photo of Toby"></div>
+            <div>
+                <h1>Hi, I'm <span class="typewriter" data-text="Toby!">Toby!</span></h1>
+                <p class="role">Fullstack Developer</p>
             </div>
         </div>
-    </div>
-    <footer>
-        <div class="footer-container">
-            <p>Made with &lt;3 by © 2024 Toby Fox</p>
-        </div>
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            const playwrite = document.querySelector('.playwrite');
-            const text = playwrite.textContent;
-            playwrite.textContent = '';
-            let i = 0;
-            function typeWriter() {
-                if (i < text.length) {
-                    playwrite.textContent += text.charAt(i);
-                    i++;
-                    setTimeout(typeWriter, 150);
-                } else {
 
-                }
-            }
-            typeWriter();
+        <div class="buttons">
+            <a class="button primary" href="/roadtrack/"><i class="fa-solid fa-car-side"></i> RoadTrack</a>
+            <a class="button icon" href="https://github.com/112cxyz" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a class="button icon" href="https://www.linkedin.com/in/tobyjamesfox/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a class="button icon" href="https://twitter.com/tobythegreatish" target="_blank" rel="noopener" aria-label="X / Twitter"><i class="fab fa-x-twitter"></i></a>
+        </div>
+
+        <section class="group" id="about">
+            <h2>About</h2>
+            <div class="block">
+                <p>I'm Toby, a fullstack developer. I like owning the whole thing: the iPhone app, the API behind it, and the server it runs on.</p>
+                <p>At the moment that's RoadTrack, a drive tracker for iPhone written in SwiftUI, backed by PocketBase on my own Proxmox box.</p>
+            </div>
+        </section>
+
+        <section class="group" id="projects">
+            <h2>Projects</h2>
+            <div class="list">
+                <a class="row" href="/roadtrack/">
+                    <div class="tile bg-app"><i class="fa-solid fa-car-side"></i></div>
+                    <div class="text">
+                        <div class="title">RoadTrack <span class="badge">iOS</span></div>
+                        <div class="subtitle">Automatic drive and mileage tracking</div>
+                    </div>
+                    <span class="meta">Coming soon</span>
+                    <i class="fa-solid fa-chevron-right chevron"></i>
+                </a>
+                <a class="row" href="https://github.com/112cxyz" target="_blank" rel="noopener">
+                    <div class="tile bg-grey"><i class="fab fa-github"></i></div>
+                    <div class="text">
+                        <div class="title">More on GitHub</div>
+                        <div class="subtitle">Experiments, tools and older projects</div>
+                    </div>
+                    <span class="meta">112cxyz</span>
+                    <i class="fa-solid fa-chevron-right chevron"></i>
+                </a>
+            </div>
+        </section>
+
+        <section class="group">
+            <h2>Things I build with</h2>
+            <div class="chips">
+                <span class="chip">Swift &amp; SwiftUI</span>
+                <span class="chip">JavaScript</span>
+                <span class="chip">PocketBase</span>
+                <span class="chip">Proxmox</span>
+                <span class="chip">Cloudflare</span>
+            </div>
+        </section>
+    </main>
+
+    <footer>© <span class="year">2026</span> Toby Fox</footer>
+
+    <script>
+        // Typewriter intro (skipped for reduced motion)
+        document.addEventListener("DOMContentLoaded", () => {
+            const el = document.querySelector(".typewriter");
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            const text = el.dataset.text;
+            el.textContent = "";
+            let i = 0;
+            (function type() {
+                if (i < text.length) { el.textContent += text.charAt(i++); setTimeout(type, 150); }
+            })();
         });
     </script>
-    <script src="https://kit.fontawesome.com/59e2f04b4f.js" crossorigin="anonymous"></script>
-    <script src="supersecretfile.js"></script>
+    <script>document.querySelectorAll(".year").forEach((el) => el.textContent = new Date().getFullYear());</script>
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script src="/map.js"></script>
+    <script src="/supersecretfile.js"></script>
 </body>
 </html>

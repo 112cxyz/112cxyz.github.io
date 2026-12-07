@@ -1,220 +1,264 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Playwrite+AU+QLD:wght@100..400&display=swap');
+/* tobyfox.it: styled like the RoadTrack app. A dark map with a route replaying, and content in a bottom sheet. */
 
-* {
-    padding: 0;
-    margin: 0;
-    text-decoration: none;
+:root {
+    --bg: #0b0d10;
+    --sheet: rgba(24, 25, 29, 0.86);
+    --fill: rgba(255, 255, 255, 0.06);
+    --fill-hover: rgba(255, 255, 255, 0.10);
+    --separator: rgba(255, 255, 255, 0.08);
+    --text: #f2f2f7;
+    --secondary: #9a9aa2;
+    --tertiary: #5c5c64;
+    --blue: #0a84ff;
+    --green: #30d158;
+    --red: #ff453a;
+    --orange: #ff9f0a;
+    --teal: #40c8e0;
+    --purple: #bf5af2;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+    --sheet-width: 720px;
 }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 16px;
+    font-family: var(--font);
+    font-size: 17px;
     line-height: 1.5;
-    color: #c3c089;
-    background-color: #3f3e2d;
-    margin: 0;
-    padding: 0;
-    height: 200vh;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
 }
 
-@keyframes typewriter {
-    from { width: 0; }
-    to { width: 100%; }
-}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
 
-@keyframes blink {
-    50% { border-color: transparent; }
-}
-
-.playwrite {
-    font-family: 'Playwrite AU QLD', sans-serif;
-    font-size: 48px;
-    line-height: 1.5;
-    margin: 0;
-    padding: 0;
-    font-weight: 400;
-    color: #12c27f;
-    display: inline-block;
-    white-space: nowrap;
-    border-right: 3px solid;
-    animation: blink 0.75s step-end infinite;
-}
-
-
-.navbar {
-    position: sticky;
-    top: 0;
-    background-color: #3f3e2d;
-    color: #c3c089;
-    padding: 10px 0;
-    text-align: center;
-    text-decoration: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #c3c089;
-}
-
-.navbar-links a {
-    color: #c3c089;
-    text-decoration: none;
-    padding: 0 10px;
-    transition: color 0.3s ease-in-out;
-    padding-right: 20px;
-}
-
-.navbar-links a:hover {
-    color: #12c27f;
-}
-
-.navcontainer {
-    display: flex;
-    align-items: center;
-    padding: 0 20px;
-    justify-content: space-between;
-    padding-left: 20px;
-}
-
-.navcontainer h2 {
-    white-space: nowrap;
-    margin: 0;
-    padding-left: 10px;
-}
-
-.profilepic {
-    border-radius: 50%;
-    width: 200px;       
-    height: 200px;
-    margin: 0 auto;
-    display: flex;
-    background-image: url('images/profile.jpeg');
-    background-size: 110%;
-    background-position: center;
-    margin-bottom: 20px;
-}
-.socials {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    margin-top: 20px;
-}
-
-.socials a {
-    color: #c3c089;
-    font-size: 24px;
-    transition: color 0.3s ease-in-out;
-}
-
-.socials a:hover {
-    color: #12c27f;
-}
-
-.content {
-    display: flex;
-    justify-content: center;    
-    align-items: center;
-    height: 100vh;
-    font-size: 30px;
-    text-align: center;
-}
-
-.content2 {
-    font-size: 30px;
-    background-color: #303022;
-}
-
-.section-container {
-    height: 145vh;  
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding-top: 40px;
-    padding-bottom: 40px;
-}
-
-.section-container h2 {
-    padding-top: 30px;
-    font-size: 36px;
-    color: #c3c089;
-    text-align: center;
-    margin: 40px 0 20px;
-}
-
-.projects {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-    padding: 20px;
-    align-items: center;
-}
-
-.project {
-    background-color: #303022;
-    border-radius: 10px;
+/* ── Map ───────────────────────────────────────────────── */
+.map {
+    position: relative;
+    height: 78svh;
+    min-height: 460px;
     overflow: hidden;
-    width: 300px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    transition: transform 0.3s ease;
+    background: var(--bg);
 }
-
-.project:hover {
-    transform: translateY(-10px);
+.map.short { height: 220px; min-height: 0; }
+.map::after {   /* fade into the page at the bottom */
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 40%;
+    background: linear-gradient(to bottom, transparent, var(--bg));
+    pointer-events: none;
 }
+/* Real map (MapLibre). Plain dark until it loads, then it fades in. */
+#map { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s ease; }
+#map.loaded { opacity: 1; }
+.map::after { z-index: 1; }
 
-.project-image {
-    background-color: #3f3e2d;
-    height: 200px;
-    background-size: cover;
-    background-position: center;
-}
+/* Route pins, like the app's start/finish flags and car */
+.pin { width: 16px; height: 16px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); }
+.pin.start { background: var(--green); }
+.pin.end { background: var(--red); }
+.pin.car { width: 24px; height: 24px; background: var(--blue); border-width: 4px; box-shadow: 0 0 0 6px rgba(10, 132, 255, 0.25), 0 2px 10px rgba(0, 0, 0, 0.5); }
 
-.project-image i {
-    font-size: 48px;
-    color: #c3c089;
+/* Map credit: kept visible just above the sheet, in dark style */
+.map .maplibregl-ctrl-bottom-right { bottom: 190px; z-index: 2; }
+.map.short .maplibregl-ctrl-bottom-right { bottom: 96px; }
+.map .maplibregl-ctrl-attrib { background: rgba(0, 0, 0, 0.55) !important; color: var(--secondary); font-size: 11px; }
+.map .maplibregl-ctrl-attrib a { color: var(--secondary); }
+.map .maplibregl-ctrl-attrib-button { filter: invert(1); background-color: transparent; }
+
+/* ── Floating controls (like the app's glass buttons on the map) ── */
+.controls {
+    position: fixed;
+    top: 14px;
+    left: 0;
+    right: 0;
+    z-index: 20;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: min(var(--sheet-width) + 200px, 100% - 28px);
+    margin-inline: auto;
+    pointer-events: none;
+}
+.control {
+    pointer-events: auto;
+    display: flex;
     align-items: center;
-    height: 100%;
+    gap: 2px;
+    height: 46px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: rgba(30, 31, 36, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(20px) saturate(170%);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
-
-.project-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+.control a {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
 }
+.control a:hover, .control a[aria-current="page"] { background: var(--fill-hover); text-decoration: none; }
+.control a.muted { color: var(--secondary); font-weight: 500; }
+.control a.muted:hover, .control a.muted[aria-current="page"] { color: var(--text); }
 
-
-.project-text {
-    padding: 20px;
-    color: #c3c089;
+/* ── Sheet ─────────────────────────────────────────────── */
+.sheet {
+    position: relative;
+    z-index: 5;
+    width: min(var(--sheet-width), 100% - 20px);
+    margin: -180px auto 0;
+    padding: 10px 28px 36px;
+    border-radius: 34px;
+    background: var(--sheet);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(30px) saturate(160%);
+    -webkit-backdrop-filter: blur(30px) saturate(160%);
+    box-shadow: 0 -10px 60px rgba(0, 0, 0, 0.45);
 }
+.map.short + .sheet { margin-top: -90px; }
+.handle { width: 38px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.22); margin: 0 auto 22px; }
 
-.project-text h3 {
-    font-size: 24px;
-    margin-bottom: 10px;
+/* Header of the sheet */
+.profile { display: flex; align-items: center; gap: 18px; }
+.avatar {
+    flex: none;
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    background: url("/images/profile.jpeg") center / 110% no-repeat;
+    box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--blue);
 }
+.profile h1 { font-size: clamp(30px, 6vw, 40px); line-height: 1.1; letter-spacing: -0.025em; font-weight: 800; }
+.profile .role { color: var(--secondary); font-size: 18px; margin-top: 2px; }
+.typewriter { border-right: 3px solid var(--blue); padding-right: 3px; animation: blink 0.8s step-end infinite; }
+@keyframes blink { 50% { border-color: transparent; } }
 
-.project-text p {
-    font-size: 16px;
-    line-height: 1.5;
+.buttons { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+.button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
 }
-.aboutme {
-    font-size: 20px ;
-    background-color: #3f3e2d;
-    border-radius: 10px;
-    max-width: 600px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    padding: 20px;
-}
+.button:hover { background: var(--fill-hover); text-decoration: none; }
+.button.primary { background: var(--blue); }
+.button.primary:hover { background: #2a95ff; }
+.button.icon { width: 44px; padding: 0; justify-content: center; font-size: 18px; }
 
-.footer-container {
-    background-color: #3f3e2d;
-    color: #c3c089;
-    text-align: center;
-    padding: 20px 0;
-    bottom: 0;
-    width: 100%;
+/* Sections inside the sheet */
+.group { margin-top: 32px; }
+.group > h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 10px; }
+.group > p.note { color: var(--secondary); font-size: 15px; margin-top: 8px; }
+.block { background: var(--fill); border-radius: 18px; padding: 18px 20px; }
+.block p + p { margin-top: 10px; }
+.block p { color: #d6d6dc; }
+
+/* iOS-style list */
+.list { background: var(--fill); border-radius: 18px; overflow: hidden; }
+.row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    color: var(--text);
+    position: relative;
+}
+.row + .row::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 72px;
+    right: 0;
+    border-top: 1px solid var(--separator);
+}
+a.row:hover { background: var(--fill); text-decoration: none; }
+.tile {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 19px;
+}
+.row .text { flex: 1; min-width: 0; }
+.row .title { font-weight: 600; }
+.row .subtitle { color: var(--secondary); font-size: 15px; }
+.row .meta { color: var(--secondary); font-size: 15px; white-space: nowrap; }
+.row .chevron { color: var(--tertiary); font-size: 13px; }
+.badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    vertical-align: 2px;
+    color: #fff;
+    background: var(--blue);
+}
+.badge.soon { background: var(--fill-hover); color: var(--secondary); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 6px 12px; border-radius: 999px; background: var(--fill); color: #d6d6dc; font-size: 14px; font-weight: 500; }
+
+/* Colours for icon tiles */
+.bg-blue { background: var(--blue); }
+.bg-green { background: var(--green); }
+.bg-red { background: var(--red); }
+.bg-orange { background: var(--orange); }
+.bg-teal { background: var(--teal); }
+.bg-purple { background: var(--purple); }
+.bg-grey { background: #3a3a40; }
+.bg-app { background: linear-gradient(150deg, #0a84ff, #40c8e0); }
+
+/* App header in the RoadTrack sheet */
+.app-header { display: flex; gap: 18px; align-items: center; }
+.app-header .tile { width: 76px; height: 76px; border-radius: 18px; font-size: 34px; box-shadow: 0 8px 24px rgba(10, 132, 255, 0.35); }
+.app-header h1 { font-size: clamp(30px, 6vw, 40px); letter-spacing: -0.025em; line-height: 1.1; font-weight: 800; }
+.app-header .role { color: var(--secondary); }
+.pitch { font-size: 21px; line-height: 1.4; margin-top: 20px; letter-spacing: -0.01em; }
+.pitch span { color: var(--secondary); }
+
+/* Policy text */
+.policy h1 { font-size: clamp(30px, 6vw, 40px); letter-spacing: -0.025em; line-height: 1.1; font-weight: 800; }
+.policy .updated { color: var(--secondary); margin: 6px 0 22px; font-size: 15px; }
+.policy h2 { font-size: 20px; margin: 30px 0 8px; letter-spacing: -0.01em; }
+.policy p, .policy li { color: #d6d6dc; }
+.policy p + p { margin-top: 10px; }
+.policy ul { padding-left: 22px; margin: 8px 0; }
+.policy li + li { margin-top: 6px; }
+.policy strong { color: var(--text); }
+.policy .block li { color: var(--text); }
+.placeholder { background: rgba(255, 214, 10, 0.18); color: #ffd60a; padding: 0 6px; border-radius: 6px; }
+
+footer { text-align: center; color: var(--tertiary); font-size: 14px; padding: 30px 0 40px; }
+footer a { color: var(--secondary); }
+
+h1, h2 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+@media (max-width: 560px) {
+    .sheet { padding: 10px 18px 28px; border-radius: 28px; margin-top: -150px; }
+    .profile { gap: 14px; }
+    .avatar { width: 68px; height: 68px; }
+    .control a { padding: 8px 10px; font-size: 14px; }
+    .control a.hide-small { display: none; }
+    .row .meta { display: none; }
+    .row + .row::before { left: 70px; }
 }

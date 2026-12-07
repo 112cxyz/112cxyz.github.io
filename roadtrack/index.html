@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>RoadTrack · Automatic drive and mileage tracking for iPhone</title>
+    <meta name="description" content="RoadTrack tracks your drives automatically, sorts work mileage from personal, replays your routes and exports mileage reports. Your trips never leave your iPhone.">
+    <meta name="theme-color" content="#0b0d10">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav class="controls">
+        <div class="control"><a href="/">Toby Fox</a></div>
+        <div class="control">
+            <a class="muted hide-small" href="/#about">About</a>
+            <a class="muted" href="/#projects">Projects</a>
+            <a class="muted" href="/roadtrack/" aria-current="page">RoadTrack</a>
+        </div>
+    </nav>
+
+    <div class="map">
+        <div id="map" data-route="/images/route.json"></div>
+    </div>
+
+    <main class="sheet">
+        <div class="handle" aria-hidden="true"></div>
+
+        <div class="app-header">
+            <div class="tile bg-app"><i class="fa-solid fa-car-side"></i></div>
+            <div>
+                <h1>RoadTrack</h1>
+                <p class="role">Coming soon to iPhone</p>
+            </div>
+        </div>
+
+        <p class="pitch">Your drives, tracked automatically. <span>RoadTrack notices when you start driving, records the trip, and asks if it was for work. Nothing to press, no logbook to fill in.</span></p>
+
+        <section class="group">
+            <h2>What it does</h2>
+            <div class="list">
+                <div class="row">
+                    <div class="tile bg-blue"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <div class="text">
+                        <div class="title">Automatic detection</div>
+                        <div class="subtitle">Starts when you drive, stops when you park, even with the app closed.</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="tile bg-orange"><i class="fa-solid fa-briefcase"></i></div>
+                    <div class="text">
+                        <div class="title">Work mileage</div>
+                        <div class="subtitle">“Was this for work?” after every trip. Answer from the notification.</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="tile bg-teal"><i class="fa-solid fa-route"></i></div>
+                    <div class="text">
+                        <div class="title">Route replay</div>
+                        <div class="subtitle">Watch any drive play back on the map with speed and distance.</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="tile bg-purple"><i class="fa-solid fa-chart-column"></i></div>
+                    <div class="text">
+                        <div class="title">Drive stats</div>
+                        <div class="subtitle">Weekly, monthly and yearly totals, records and frequent routes.</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="tile bg-green"><i class="fa-solid fa-user-group"></i></div>
+                    <div class="text">
+                        <div class="title">Live drives<span class="badge soon">SOON</span></div>
+                        <div class="subtitle">Invite a friend over iMessage and see each other on the map.</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="tile bg-red"><i class="fa-solid fa-file-pdf"></i></div>
+                    <div class="text">
+                        <div class="title">Reports<span class="badge">PRO</span></div>
+                        <div class="subtitle">PDF and CSV exports for mileage claims, plus a report every month.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="group">
+            <h2>Privacy</h2>
+            <div class="list">
+                <a class="row" href="/roadtrack/privacy/">
+                    <div class="tile bg-grey"><i class="fa-solid fa-lock"></i></div>
+                    <div class="text">
+                        <div class="title">Your trips never leave your iPhone</div>
+                        <div class="subtitle">No ads, no tracking. An account is only for friends and live drives.</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right chevron"></i>
+                </a>
+            </div>
+        </section>
+
+        <section class="group" id="support">
+            <h2>Support</h2>
+            <div class="block">
+                <p>Questions, bugs or ideas: <a href="mailto:tobyfox@tobyfox.it">tobyfox@tobyfox.it</a></p>
+                <p style="color: var(--secondary); font-size: 15px;">To delete your account, open RoadTrack, tap your profile, then Delete Account. Trips on your iPhone aren't affected.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>© <span class="year">2026</span> Toby Fox · <a href="/roadtrack/privacy/">Privacy Policy</a></footer>
+    <script>document.querySelectorAll(".year").forEach((el) => el.textContent = new Date().getFullYear());</script>
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script src="/map.js"></script>
+</body>
+</html>
